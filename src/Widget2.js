@@ -41,10 +41,13 @@ import router from "./router.js";
  *                           element when attached/rendered to DOM.
  *                           If not provided an ID will automatically
  *                           be generated and assigned.
+ * @param {String} [spec.rootClass] - Class used for the widget wrapping
+ *  its content. Especially useful when using flexbox in the CSS.
  */
 export default class Widget2 {
-	constructor({ id } = {}) {
+	constructor({ id, rootClass } = {}) {
 		this._id = id || newId();
+		this._rootClass = rootClass;
 
 		// When within an update transaction, do not update the widget
 		this._inUpdateTransaction = false;
@@ -410,7 +413,9 @@ export default class Widget2 {
 	 * @returns {htmlBrush}
 	 */
 	_renderRootOn(html) {
-		return html.tag("widgetjs-widget").id(this._id);
+		return html
+			.tag("widgetjs-widget")
+			.attr({ id: this._id, class: this._rootClass});
 	}
 
 	/**
